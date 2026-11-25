@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manual Interactivo y Catálogo de 15 Plantillas de Automatización de Grado Empresarial (n8n, Dify, GitHub Actions, GitLab CI y Cloudflare Cron).">
+  <title>Catálogo de Plantillas de Automatización &amp; Manual Técnico 2026</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Encabezado y Barra de Navegación Sticky -->
+  <header class="site-header">
+    <div class="brand-wrapper">
+      <div class="brand-logo" aria-hidden="true">⚡</div>
+      <div>
+        <div class="brand-title">AutoFlow Codex 2026</div>
+        <div class="brand-sub">Manual &amp; Blueprints de Orquestación</div>
+      </div>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <ul class="nav-links">
+        <li class="nav-item"><a href="#catalog" data-tab-target="tab-catalog" class="active">Catálogo Blueprints</a></li>
+        <li class="nav-item"><a href="#manual" data-tab-target="tab-manual">Manual en 7 Capítulos</a></li>
+        <li class="nav-item"><a href="#wizard" data-tab-target="tab-wizard">Decision Wizard</a></li>
+        <li class="nav-item"><a href="#roi" data-tab-target="tab-roi">Calculadora ROI</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button id="btn-export-sqlite-dump" class="btn btn-secondary btn-sm" title="Descargar volcado SQL de SQLite / Cloudflare D1">
+        Exportar .SQL 💾
+      </button>
+      <button id="btn-toggle-theme" class="btn-icon" aria-label="Cambiar tema de color" title="Alternar Modo Claro / Oscuro">
+        <span id="theme-icon-indicator">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal de la SPA -->
+  <main class="app-container">
+
+    <!-- Hero Banner con Métricas Clave -->
+    <section class="hero-banner" aria-labelledby="main-heading">
+      <div class="hero-content">
+        <span class="hero-badge">Ingeniería de Automatización 2026</span>
+        <!-- REGLA DE ORO: UN ÚNICO H1 POR PÁGINA -->
+        <h1 id="main-heading">Manual Técnico &amp; Catálogo de Plantillas de Automatización</h1>
+        <p style="margin-top: 0.85rem; font-size: 1.05rem;">
+          Guía de referencia y repositorio de 15 arquitecturas declarativas reproducibles para <strong>n8n</strong>, <strong>Dify</strong>, <strong>GitHub Actions</strong>, <strong>GitLab CI</strong> y <strong>Cloudflare Workers Cron</strong>. Incluye patrones de idempotencia, compuertas HITL y observabilidad SRE.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-val">15</div>
+            <div class="stat-desc">Blueprints Listos en 1 Clic</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">5 Motores</div>
+            <div class="stat-desc">n8n, Dify, GHA, GitLab &amp; Edge</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">7 Capítulos</div>
+            <div class="stat-desc">Anatomía, FinOps &amp; Resiliencia</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">100% SQLite</div>
+            <div class="stat-desc">Persistencia Local &amp; Volcado D1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de Pestañas de la SPA -->
+    <nav class="tabs-header" aria-label="Secciones de la SPA">
+      <button class="tab-btn active" data-tab="tab-catalog" id="btn-tab-catalog">
+        <span>📦</span> Catálogo de 15 Plantillas
+      </button>
+      <button class="tab-btn" data-tab="tab-manual" id="btn-tab-manual">
+        <span>📚</span> Manual Técnico (7 Capítulos)
+      </button>
+      <button class="tab-btn" data-tab="tab-wizard" id="btn-tab-wizard">
+        <span>🧭</span> Architecture Decision Wizard
+      </button>
+      <button class="tab-btn" data-tab="tab-roi" id="btn-tab-roi">
+        <span>📊</span> Calculadora de ROI &amp; Horas
+      </button>
+    </nav>
+
+    <!-- ====================================================================
+         SECCIÓN 1: CATÁLOGO DE 15 BLUEPRINTS Y BUSCADOR
+         ==================================================================== -->
+    <section id="tab-catalog" class="tab-content active" aria-label="Catálogo de Blueprints">
+      <div class="toolbar-bar">
+        <div class="search-box-wrapper">
+          <span class="search-icon" aria-hidden="true">🔎</span>
+          <input type="text" id="search-blueprint-input" class="search-input" placeholder="Buscar por tag, nombre o motor (ej. 'DevSecOps', 'RAG', 'n8n', 'Idempotencia')...">
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filtro por Categoría">
+          <button class="filter-btn active" data-category="ALL" id="filter-cat-all">Todos</button>
+          <button class="filter-btn" data-category="DevSecOps" id="filter-cat-devsecops">DevSecOps</button>
+          <button class="filter-btn" data-category="FinOps" id="filter-cat-finops">FinOps</button>
+          <button class="filter-btn" data-category="SRE" id="filter-cat-sre">SRE</button>
+          <button class="filter-btn" data-category="Integración LLM/RAG" id="filter-cat-llm">LLM / RAG</button>
+          <button class="filter-btn" data-category="ERP/Facturación" id="filter-cat-erp">ERP / Facturación</button>
+          <button class="filter-btn" id="btn-filter-favorites" title="Mostrar únicamente marcados como favoritos">★ Favoritos</button>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <span id="results-count-badge" style="font-size: 0.85rem; color: var(--text-dim); font-weight: 600;">15 plantillas disponibles</span>
+        <span style="font-size: 0.8rem; color: var(--text-dim);">Haz clic en "Inspeccionar ⚡" para ver y descargar código JSON/YAML</span>
+      </div>
+
+      <!-- Cuadrícula dinámica donde se renderizan las tarjetas de blueprints -->
+      <div class="blueprints-grid" id="blueprints-grid-container">
+        <!-- Renderizado dinámicamente vía app.js -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 2: MANUAL TÉCNICO EN 7 CAPÍTULOS
+         ==================================================================== -->
+    <section id="tab-manual" class="tab-content" aria-label="Manual Técnico">
+      <div class="chapters-layout">
+        <!-- Navegación lateral de capítulos -->
+        <aside class="chapters-sidebar">
+          <div class="sidebar-title">Índice del Manual</div>
+          <ul class="chapter-nav-list">
+            <li class="chapter-nav-item" data-nav-chapter="cap1"><a href="#cap1">Cap. 1: Anatomía Moderna</a></li>
+            <li class="chapter-nav-item" data-nav-chapter="cap2"><a href="#cap2">Cap. 2: n8n a Fondo</a></li>
+            <li class="chapter-nav-item" data-nav-chapter="cap3"><a href="#cap3">Cap. 3: Dify &amp; LLM Orchestration</a></li>
+            <li class="chapter-nav-item" data-nav-chapter="cap4"><a href="#cap4">Cap. 4: CI/CD como Motor</a></li>
+            <li class="chapter-nav-item" data-nav-chapter="cap5"><a href="#cap5">Cap. 5: Edge Serverless &amp; Cron</a></li>
+            <li class="chapter-nav-item" data-nav-chapter="cap6"><a href="#cap6">Cap. 6: Resiliencia y Seguridad</a></li>
+            <li class="chapter-nav-item" data-nav-chapter="cap7"><a href="#cap7">Cap. 7: FinOps de Automatización</a></li>
+          </ul>
+        </aside>
+
+        <!-- Artículos de los 7 Capítulos -->
+        <div class="chapters-content">
+          <!-- Capítulo 1 -->
+          <article class="chapter-article" id="cap1">
+            <div class="chapter-badge">Capítulo 1</div>
+            <h2>Anatomía de la Automatización Moderna</h2>
+            <p>
+              En la arquitectura de sistemas distribuida contemporánea, la automatización ha trascendido los simples scripts cron de servidor. Los patrones modernos se articulan alrededor de cuatro bloques composables e inmutables:
+            </p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.25rem; color: var(--text-muted);">
+              <li><strong>Triggers Confiables:</strong> Webhooks reactivos con validación criptográfica HMAC, colas asíncronas pub/sub y cron triggers en el Edge perimetral.</li>
+              <li><strong>Nodos de Transformación:</strong> Mapeo declarativo de datos (JSONata, expresiones tipadas en TypeScript o scripts aislados en WebAssembly).</li>
+              <li><strong>Enrutadores Condicionales y Filtros:</strong> Evaluación booleana de severidad, bifurcaciones de tráfico y compuertas Human-in-the-Loop.</li>
+              <li><strong>Acciones Idempotentes:</strong> Peticiones HTTP con encabezados <code>Idempotency-Key</code> y persistencia relacional en SQLite que impiden transacciones duplicadas ante fallos de red.</li>
+            </ul>
+
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap1" data-chapter-title="Cap. 1: Anatomía Moderna">
+              Marcar Capítulo 1 como leído en SQLite
+            </label>
+          </article>
+
+          <!-- Capítulo 2 -->
+          <article class="chapter-article" id="cap2">
+            <div class="chapter-badge">Capítulo 2</div>
+            <h2>n8n a Fondo: Arquitectura, JSONata y Agentes IA</h2>
+            <p>
+              <strong>n8n</strong> es la plataforma de integración visual de código abierto preferida para entornos que exigen gobernanza estricta y soberanía de datos (on-premise o autohospedada vía Docker):
+            </p>
+            <div class="comparison-table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Característica</th>
+                    <th>n8n Community / Self-Hosted</th>
+                    <th>n8n Enterprise Cloud</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Motor de Base de Datos</td>
+                    <td><strong>SQLite nativo</strong> o PostgreSQL</td>
+                    <td>PostgreSQL Gestionado en Alta Disponibilidad</td>
+                  </tr>
+                  <tr>
+                    <td>Manejo de Errores</td>
+                    <td>Sub-workflow global tipo <code>Error Trigger</code></td>
+                    <td>Retry policer automático y auditoría avanzada</td>
+                  </tr>
+                  <tr>
+                    <td>Nodos de Agentes IA</td>
+                    <td>LangChain AI Agent, vector stores locales</td>
+                    <td>LangChain AI Agent + MCP Tool bindings</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              El uso de expresiones tipo <code>={{ $json.body.id }}</code> y la ejecución modular de sub-workflows aseguran desacoplamiento y alta mantenibilidad en flujos de más de 30 nodos.
+            </p>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap2" data-chapter-title="Cap. 2: n8n a Fondo">
+              Marcar Capítulo 2 como leído en SQLite
+            </label>
+          </article>
+
+          <!-- Capítulo 3 -->
+          <article class="chapter-article" id="cap3">
+            <div class="chapter-badge">Capítulo 3</div>
+            <h2>Dify y Orquestación de Aplicaciones LLM</h2>
+            <p>
+              <strong>Dify</strong> se especializa en la construcción y despliegue de flujos de trabajo generativos basados en modelos fundacionales. Distingue conceptualmente dos modalidades de orquestación:
+            </p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.25rem; color: var(--text-muted);">
+              <li><strong>Workflows Declarativos (DSL):</strong> Flujos deterministas paso a paso con nodos de inicio, extracción de parámetros, ingesta documental y llamadas a modelos LLM.</li>
+              <li><strong>Chatflows Conversacionales:</strong> Agentes interactivos que conservan memoria de ventana contextual e iteran sobre bases de conocimiento RAG.</li>
+            </ul>
+            <p>
+              Su exportación estándar en formato <strong>YAML DSL</strong> permite versionar la arquitectura del agente conversacional en repositorios Git como infraestructura como código (IaC).
+            </p>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap3" data-chapter-title="Cap. 3: Dify & LLM Orchestration">
+              Marcar Capítulo 3 como leído en SQLite
+            </label>
+          </article>
+
+          <!-- Capítulo 4 -->
+          <article class="chapter-article" id="cap4">
+            <div class="chapter-badge">Capítulo 4</div>
+            <h2>CI/CD como Motor de Automatización Empresarial</h2>
+            <p>
+              Los motores de Integración y Despliegue Continuo (<strong>GitHub Actions</strong>, <strong>GitLab CI</strong> y <strong>Bitbucket Pipelines</strong>) ya no son únicamente para compilar código, sino orquestadores perimetrales para tareas administrativas programadas (cron) y auditorías DevSecOps.
+            </p>
+            <p>
+              A través de disparadores tipo <code>workflow_dispatch</code> o eventos <code>repository_dispatch</code>, es posible enlazar eventos de webhooks externos para compilar imágenes de contenedores, ejecutar escaneos de dependencias con Trivy y generar firmas SBOM con Cosign/Sigstore sin incurrir en costos de servidores fijos.
+            </p>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap4" data-chapter-title="Cap. 4: CI/CD como Motor">
+              Marcar Capítulo 4 como leído en SQLite
+            </label>
+          </article>
+
+          <!-- Capítulo 5 -->
+          <article class="chapter-article" id="cap5">
+            <div class="chapter-badge">Capítulo 5</div>
+            <h2>Automatización Serverless en el Edge (Cloudflare Cron &amp; Queues)</h2>
+            <p>
+              La orquestación en el Edge con <strong>Cloudflare Workers Cron Triggers</strong>, <strong>Cloudflare Queues</strong> y bases de datos serverless <strong>Cloudflare D1 (SQLite)</strong> representa la cima de la eficiencia operativa: latencia sub-10ms global, cero servidores que aprovisionar y costos virtualmente nulos para millones de ejecuciones mensuales.
+            </p>
+            <p>
+              Combinado con <strong>Workers AI</strong> y <strong>Vectorize</strong>, permite indexar embeddings y disparar tareas de limpieza periódica de buckets R2 con mínimos consumos de CPU.
+            </p>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap5" data-chapter-title="Cap. 5: Edge Serverless & Cron">
+              Marcar Capítulo 5 como leído en SQLite
+            </label>
+          </article>
+
+          <!-- Capítulo 6 -->
+          <article class="chapter-article" id="cap6">
+            <div class="chapter-badge">Capítulo 6</div>
+            <h2>Patrones de Resiliencia, Idempotencia y Seguridad</h2>
+            <p>
+              En entornos de producción, la red es intrínsecamente no confiable. Cualquier pipeline de automatización crítico debe incorporar:
+            </p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.25rem; color: var(--text-muted);">
+              <li><strong>Firmas Criptográficas HMAC:</strong> Comprobación del encabezado <code>X-Hub-Signature-256</code> con SHA-256 antes de parsear cualquier cuerpo de webhook entrante.</li>
+              <li><strong>Tabla de Idempotencia en SQLite:</strong> Almacenar el par <code>(idempotency_key, processed_at)</code> en una base de datos ACID local para abortar de inmediato ejecuciones duplicadas de pagos o facturación.</li>
+              <li><strong>Exponential Backoff con Jitter:</strong> Espaciamiento aleatorio para mitigar el efecto de 'Thundering Herd' cuando las APIs externas experimentan sobrecarga transitoria.</li>
+              <li><strong>Dead-Letter Queue (DLQ):</strong> Desvío automático de eventos fallidos tras N reintentos a una cola de auditoría sin interrumpir el resto de tareas operativas.</li>
+            </ul>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap6" data-chapter-title="Cap. 6: Resiliencia y Seguridad">
+              Marcar Capítulo 6 como leído en SQLite
+            </label>
+          </article>
+
+          <!-- Capítulo 7 -->
+          <article class="chapter-article" id="cap7">
+            <div class="chapter-badge">Capítulo 7</div>
+            <h2>FinOps de Automatización: Cuotas, Minutos y Prevención de Bucles</h2>
+            <p>
+              Un flujo mal parametrizado puede agotar en minutos la cuota gratuita mensual de GitHub Actions (2.000 min/mes) o generar facturas elevadas de tokens de inferencia en OpenAI o Anthropic.
+            </p>
+            <p>
+              Las buenas prácticas FinOps exigen:
+            </p>
+            <ol style="margin-left: 1.5rem; margin-bottom: 1.25rem; color: var(--text-muted);">
+              <li>Establecer directivas <code>timeout-minutes: 15</code> estrictas en cada paso de GitHub Actions.</li>
+              <li>Limitar el número máximo de llamadas iterativas de herramientas en agentes MCP a un umbral no superior a 5 iteraciones.</li>
+              <li>Usar modelos pequeños de alta velocidad (como Claude 3.5 Haiku o GPT-4o-mini) para clasificación previa de peticiones y enrutamiento inteligente.</li>
+            </ol>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-top: 1.5rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-primary);">
+              <input type="checkbox" class="chapter-complete-check" data-chapter-id="cap7" data-chapter-title="Cap. 7: FinOps de Automatización">
+              Marcar Capítulo 7 como leído en SQLite
+            </label>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 3: ARCHITECTURE DECISION WIZARD
+         ==================================================================== -->
+    <section id="tab-wizard" class="tab-content" aria-label="Asistente de Decisión de Arquitectura">
+      <div class="wizard-card" id="automation-decision-wizard">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <span class="hero-badge">Asistente Interactivo</span>
+          <h2>Selector de Arquitectura de Automatización</h2>
+          <p>Responde 3 preguntas estratégicas para recibir la recomendación del motor ideal según tu caso de uso, infraestructura y presupuesto.</p>
+        </div>
+
+        <!-- Paso 1 -->
+        <div class="wizard-step active" id="wizard-step-1">
+          <h3>Paso 1: ¿Cuál es el caso de uso primordial?</h3>
+          <div class="wizard-options-grid">
+            <div class="wizard-option" data-step="1" data-value="business_ops">
+              <strong>Operaciones de Negocio &amp; ERP</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Sincronización de facturas, Stripe, CRM, emails y hojas de cálculo.</div>
+            </div>
+            <div class="wizard-option" data-step="1" data-value="rag_llm">
+              <strong>Agentes de IA &amp; RAG</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Búsqueda semántica documental, guardrails y prompts interactivos.</div>
+            </div>
+            <div class="wizard-option" data-step="1" data-value="cicd_devops">
+              <strong>DevSecOps &amp; Despliegues</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Análisis SAST con Trivy, compilación Docker y firmas SBOM.</div>
+            </div>
+            <div class="wizard-option" data-step="1" data-value="edge_sre">
+              <strong>SRE Sintéticos &amp; Tareas en Edge</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Health checks periódicos multi-región y rate limiting perimetral.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="wizard-step" id="wizard-step-2">
+          <h3>Paso 2: ¿Cuál es tu restricción presupuestaria?</h3>
+          <div class="wizard-options-grid">
+            <div class="wizard-option" data-step="2" data-value="zero">
+              <strong>Costo Cero / Tier Gratuito</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Maximizar límites gratuitos (GitHub Actions, Cloudflare Free, Self-Hosted).</div>
+            </div>
+            <div class="wizard-option" data-step="2" data-value="flexible">
+              <strong>Presupuesto Flexible para Rendimiento</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Prioridad en velocidad de desarrollo y facilidad visual corporativa.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="wizard-step" id="wizard-step-3">
+          <h3>Paso 3: ¿Dónde vive tu infraestructura principal?</h3>
+          <div class="wizard-options-grid">
+            <div class="wizard-option" data-step="3" data-value="github">
+              <strong>GitHub Ecosistema</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Repositorios, Issues, Discussions y GitHub Pages.</div>
+            </div>
+            <div class="wizard-option" data-step="3" data-value="gitlab">
+              <strong>GitLab / Self-Hosted VPS</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Runners dedicados propios, Docker Swarm o Kubernetes.</div>
+            </div>
+            <div class="wizard-option" data-step="3" data-value="cloudflare">
+              <strong>Cloudflare Edge Network</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.35rem;">Workers, D1 SQLite, R2 y Pages para mínima latencia.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caja de Resultados -->
+        <div class="wizard-result-box" id="wizard-recommendation-result" style="display: none;">
+          <h3 id="wizard-engine-title" style="color: var(--accent-primary); margin-bottom: 0.5rem;">Motor Recomendado</h3>
+          <p id="wizard-rationale-desc" style="max-width: 600px; margin: 0 auto 1.25rem; font-size: 0.95rem;"></p>
+          <div style="display: flex; gap: 0.75rem; justify-content: center;">
+            <button id="btn-wizard-view-blueprints" class="btn btn-primary btn-sm">Ver plantillas recomendadas en Catálogo</button>
+            <button id="btn-restart-wizard" class="btn btn-secondary btn-sm">Reiniciar Asistente ↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 4: CALCULADORA INTERACTIVA DE ROI
+         ==================================================================== -->
+    <section id="tab-roi" class="tab-content" aria-label="Calculadora de Retorno de Inversión">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span class="hero-badge">FinOps &amp; Rentabilidad</span>
+        <h2>Calculadora de ROI de Automatización</h2>
+        <p>Calcula de forma inmediata cuántas horas de ingeniería y miles de dólares ahorras al desplegar estas plantillas en tu organización.</p>
+      </div>
+
+      <div class="roi-card">
+        <!-- Formulario de Entrada -->
+        <div class="calc-form" id="roi-calculator-form">
+          <div class="form-group">
+            <label for="calc-template-select">Plantilla de Automatización Evaluada:</label>
+            <select id="calc-template-select" class="form-select">
+              <!-- Rellenado dinámicamente -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calc-hourly-rate">Tarifa Horaria Promedio de Ingeniería (USD/hora):</label>
+            <input type="number" id="calc-hourly-rate" class="form-input" value="45" min="10" max="300" step="5">
+          </div>
+
+          <div class="form-group">
+            <label for="calc-hours-week">Horas Manuales Dedicadas Semanalmente:</label>
+            <input type="number" id="calc-hours-week" class="form-input" value="8" min="1" max="100" step="1">
+          </div>
+
+          <button id="btn-save-roi-calc" class="btn btn-primary" style="margin-top: 0.75rem;">
+            Guardar Cálculo en SQLite Local 💾
+          </button>
+        </div>
+
+        <!-- Métricas Reactivas -->
+        <div class="roi-metrics-grid">
+          <div class="roi-metric-box">
+            <div class="roi-num" id="metric-hours-saved">35 h</div>
+            <div class="roi-lbl">Ahorro Mensual en Tiempo</div>
+          </div>
+
+          <div class="roi-metric-box highlight">
+            <div class="roi-num" id="metric-monthly-usd">$1,575 USD</div>
+            <div class="roi-lbl">Ahorro Económico Mensual</div>
+          </div>
+
+          <div class="roi-metric-box highlight">
+            <div class="roi-num" id="metric-annual-usd">$18,900 USD</div>
+            <div class="roi-lbl">Ahorro Anual Proyectado</div>
+          </div>
+
+          <div class="roi-metric-box">
+            <div class="roi-num" id="metric-payback-weeks">2.5 sem.</div>
+            <div class="roi-lbl">Retorno de Inversión (Payback)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de Cálculos Guardados -->
+      <div style="max-width: 1000px; margin: 2.5rem auto 0;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Historial de Evaluaciones de Ahorro Guardadas</h3>
+        <div class="comparison-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Plantilla</th>
+                <th>Ahorro de Tiempo</th>
+                <th>Ahorro Anual (USD)</th>
+                <th>Retorno Payback</th>
+              </tr>
+            </thead>
+            <tbody id="roi-history-table-body">
+              <!-- Renderizado dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       MODAL INSPECTOR DE CÓDIGO (JSON / YAML)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modal-blueprint-inspector" role="dialog" aria-modal="true" aria-labelledby="modal-bp-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 class="modal-title" id="modal-bp-title">Título de Plantilla</h2>
+          <span class="modal-sub" id="modal-bp-sub">Categoría • Motor</span>
+        </div>
+        <button id="btn-close-modal" class="btn-icon" aria-label="Cerrar ventana modal" title="Cerrar modal (Esc)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Parámetros requeridos -->
+        <div class="modal-params-list">
+          <div class="modal-params-title">Variables de Configuración &amp; Parámetros:</div>
+          <div id="modal-bp-params">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+
+        <!-- Bloque de código con syntax preview -->
+        <div class="code-container">
+          <div class="code-bar">
+            <span id="modal-bp-filename">workflow.json</span>
+            <span id="modal-bp-format" style="font-weight: 700; color: var(--accent-primary);">JSON</span>
+          </div>
+          <pre class="code-pre"><code id="modal-bp-code" class="font-mono">// Código declarativo</code></pre>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-download-blueprint" class="btn btn-secondary">Descargar Archivo 💾</button>
+        <button id="btn-copy-code" class="btn btn-primary">Copiar al Portapapeles 📋</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de Página Semántico -->
+  <footer class="site-footer">
+    <div><strong>Manual de Automatización HTML5 &amp; Catálogo de Blueprints</strong> • Portafolio Codex Monorepo</div>
+    <div style="margin-top: 0.35rem;">Arquitectura Jamstack 100% Autocontenida • Diseñado bajo directrices DESIGN.md</div>
+    <div class="footer-links">
+      <a href="#catalog">Catálogo de Plantillas</a>
+      <a href="#manual">7 Capítulos Técnicos</a>
+      <a href="#wizard">Decision Wizard</a>
+      <a href="#roi">Calculadora ROI</a>
+    </div>
+  </footer>
+
+  <!-- Scripts Modulares ES2024 -->
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
